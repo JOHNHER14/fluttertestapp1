@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--
+    The following tags are required to make this page available for crawling by search engines.
+    They are essential for SEO and accessibility.
+  -->
+  <base href="$FLUTTER_BASE_HREF">
+  
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="A simple, expandable Flutter web application with WCAG 2.2 Level AA accessibility compliance.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- iOS meta tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Flutter Expandable App">
+  
+  <!-- SEO meta tags -->
+  <meta property="og:title" content="Flutter Expandable App">
+  <meta property="og:description" content="A simple, expandable Flutter web application with accessibility support.">
+  <meta property="og:type" content="website">
+  
+  <title>Flutter Expandable App</title>
+  
+  <!-- Favicon -->
+  <link rel="apple-touch-icon" sizes="192x192" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/Icon-512.png">
+  <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+  
+  <!-- Manifest for PWA capabilities -->
+  <link rel="manifest" href="manifest.json">
+  
+  <!-- CSS for loading animation -->
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #fafafa;
+      font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    
+    .loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #fafafa;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    
+    .loading-text {
+      margin-top: 20px;
+      color: #1976d2;
+      font-size: 18px;
+      font-weight: 500;
+    }
+    
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #e3f2fd;
+      border-top: 4px solid #1976d2;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Dark mode support */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #121212;
+      }
+      
+      .loading {
+        background-color: #121212;
+      }
+      
+      .loading-text {
+        color: #90caf9;
+      }
+      
+      .spinner {
+        border-color: #424242;
+        border-top-color: #90caf9;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading screen -->
+  <div class="loading" id="loading">
+    <div class="spinner" role="progressbar" aria-label="Loading application"></div>
+    <div class="loading-text">Loading Flutter App...</div>
+  </div>
+  
+  <!-- Flutter app will be injected here -->
+  <div id="app"></div>
+  
+  <!-- Service Worker registration -->
+  <script>
+    window.addEventListener('load', function(ev) {
+      // Download main.dart.js
+      _flutter.loader.loadEntrypoint({
+        serviceWorker: {
+          serviceWorkerVersion: serviceWorkerVersion,
+        },
+        onEntrypointLoaded: function(engineInitializer) {
+          engineInitializer.initializeEngine().then(function(appRunner) {
+            // Hide loading screen
+            document.getElementById('loading').style.display = 'none';
+            appRunner.runApp();
+          });
+        }
+      });
+    });
+  </script>
+  
+  <!-- Flutter JS -->
+  <script src="flutter.js" defer></script>
+</body>
+</html>
